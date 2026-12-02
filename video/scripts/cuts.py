@@ -6,11 +6,11 @@ Each narration line starts VO seconds into its scene. A slot is VO + the line's 
 VO = 0.4
 
 # 16:9 master (README, docs site), about 112 s.
-MASTER = [("s01", 5.5), ("s02", 9.2), ("s03", 13.6), ("s04", 12.5), ("s05", 8.4), ("s06", 11.0),
+MASTER = [("s01", 5.5), ("s02", 9.2), ("s03", 13.6), ("s04", 17.2), ("s05", 8.4), ("s06", 11.0),
           ("s07", 13.2), ("s08", 10.0), ("s09", 7.6), ("s10", 7.9), ("s11", 12.7)]
 
 # 1:1 LinkedIn cut: drops the four questions (s05) and the stack (s10), shorter tails.
-SQUARE = [("s01", 5.4), ("s02", 9.0), ("s03", 13.5), ("s04", 12.3), ("s06", 10.6), ("s07", 13.1),
+SQUARE = [("s01", 5.4), ("s02", 9.0), ("s03", 13.5), ("s04", 17.0), ("s06", 10.6), ("s07", 13.1),
           ("s08", 9.9), ("s09", 7.6), ("s11", 11.0)]
 
 

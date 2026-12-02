@@ -19,7 +19,8 @@ hardware: one L4 in Paris on 21 October and a 2× H200 node in Finland on 22 Oct
 The [two-minute video](index.md#watch) adds one more kind: its data-centre footage (the
 racks, the light trails, the zooms, the beam from Finland to Paris) is AI-generated
 illustration, not footage of the hardware used here. Its numbers, tags and stack come
-from the runs above, and it shows the Dynamo inference layer as designed, not run.
+from the runs above. Its Dynamo scene shows the full serving design; only the aggregated
+path ran (on the Paris L4), and the split across GPUs is marked as next.
 
 The VM tenant of use case 7 isn't on this list: Paris's CPU worker exposes `/dev/kvm`
 (AMD SVM, [node facts](artifacts/par/cpu-worker-facts.txt)), so KubeVirt runs it on KVM

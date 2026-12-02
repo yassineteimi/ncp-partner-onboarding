@@ -53,149 +53,157 @@ I measured 351 gigabytes
 per second over NVLink.
 
 14
-00:00:28.870 --> 00:00:31.710
-Inference runs north-south.
+00:00:28.850 --> 00:00:30.890
+Inference runs north-south:
 
 15
-00:00:31.890 --> 00:00:33.190
-Requests come in,
+00:00:31.570 --> 00:00:32.870
+requests in,
 
 16
-00:00:33.370 --> 00:00:34.810
-tokens go out.
+00:00:32.970 --> 00:00:34.190
+tokens out.
 
 17
-00:00:35.490 --> 00:00:36.630
-I designed that layer
+00:00:34.870 --> 00:00:36.450
+On the Paris L4,
 
 18
-00:00:36.650 --> 00:00:38.010
-with NVIDIA Dynamo,
+00:00:36.770 --> 00:00:38.830
+NVIDIA Dynamo returned the first
 
 19
-00:00:38.330 --> 00:00:39.970
-and it runs next.
+00:00:38.850 --> 00:00:41.190
+token in 63 milliseconds.
 
 20
-00:00:41.330 --> 00:00:42.870
-Between handover and
+00:00:41.830 --> 00:00:43.230
+Splitting prefill and
 
 21
-00:00:42.890 --> 00:00:43.950
-the first tenant,
+00:00:43.250 --> 00:00:44.590
+decode comes next.
 
 22
-00:00:44.370 --> 00:00:46.310
-every partner asks the
+00:00:46.030 --> 00:00:47.570
+Between handover and
 
 23
-00:00:46.330 --> 00:00:47.830
-same four questions.
+00:00:47.590 --> 00:00:48.650
+the first tenant,
 
 24
-00:00:49.790 --> 00:00:52.090
-AICR pins the versions
+00:00:49.070 --> 00:00:51.010
+every partner asks the
 
 25
-00:00:52.110 --> 00:00:53.110
-that go together.
+00:00:51.030 --> 00:00:52.530
+same four questions.
 
 26
-00:00:53.630 --> 00:00:56.670
-NVCRE certifies each node before
+00:00:54.490 --> 00:00:56.790
+AICR pins the versions
 
 27
-00:00:56.690 --> 00:00:58.390
-any tenant lands on it.
+00:00:56.810 --> 00:00:57.810
+that go together.
 
 28
-00:01:00.730 --> 00:01:02.050
-When a GPU fails,
+00:00:58.330 --> 00:01:01.370
+NVCRE certifies each node before
 
 29
-00:01:02.190 --> 00:01:04.090
-NVSentinel had training back
+00:01:01.390 --> 00:01:03.090
+any tenant lands on it.
 
 30
-00:01:04.110 --> 00:01:06.650
-in 288.8 seconds,
+00:01:05.430 --> 00:01:06.750
+When a GPU fails,
 
 31
-00:01:06.970 --> 00:01:08.470
-with nobody involved.
+00:01:06.890 --> 00:01:08.790
+NVSentinel had training back
 
 32
-00:01:08.830 --> 00:01:09.870
-My own controller from
+00:01:08.810 --> 00:01:11.350
+in 288.8 seconds,
 
 33
-00:01:09.890 --> 00:01:12.570
-Part 1 took 360.9.
+00:01:11.670 --> 00:01:13.170
+with nobody involved.
 
 34
-00:01:13.950 --> 00:01:15.790
-KAI and MIG share
+00:01:13.530 --> 00:01:14.570
+My own controller from
 
 35
-00:01:15.810 --> 00:01:17.830
-scarce GPUs between teams.
+00:01:14.590 --> 00:01:17.270
+Part 1 took 360.9.
 
 36
-00:01:18.370 --> 00:01:21.010
-Slurm users and VM customers
+00:01:18.650 --> 00:01:20.490
+KAI and MIG share
 
 37
-00:01:21.070 --> 00:01:22.710
-run on the same platform.
+00:01:20.510 --> 00:01:22.530
+scarce GPUs between teams.
 
 38
-00:01:23.950 --> 00:01:25.510
-Thanos gives one view
+00:01:23.070 --> 00:01:25.710
+Slurm users and VM customers
 
 39
-00:01:25.530 --> 00:01:26.530
-of both sites,
+00:01:25.770 --> 00:01:27.410
+run on the same platform.
 
 40
-00:01:26.870 --> 00:01:28.050
-even after one of
+00:01:28.650 --> 00:01:30.210
+Thanos gives one view
 
 41
-00:01:28.070 --> 00:01:28.870
-them is gone.
+00:01:30.230 --> 00:01:31.230
+of both sites,
 
 42
-00:01:31.530 --> 00:01:32.470
-All of it runs
+00:01:31.570 --> 00:01:32.750
+even after one of
 
 43
-00:01:32.490 --> 00:01:34.270
-on upstream Kubernetes,
+00:01:32.770 --> 00:01:33.570
+them is gone.
 
 44
-00:01:34.630 --> 00:01:36.110
-from one Git repository,
+00:01:36.230 --> 00:01:37.170
+All of it runs
 
 45
-00:01:36.490 --> 00:01:38.170
-across two providers.
+00:01:37.190 --> 00:01:38.970
+on upstream Kubernetes,
 
 46
-00:01:39.370 --> 00:01:40.870
-From hardware handover
+00:01:39.330 --> 00:01:40.810
+from one Git repository,
 
 47
-00:01:41.130 --> 00:01:42.310
-to first tenants,
+00:01:41.190 --> 00:01:42.870
+across two providers.
 
 48
-00:01:42.670 --> 00:01:44.430
-on NVIDIA's open stack.
+00:01:44.070 --> 00:01:45.570
+From hardware handover
 
 49
-00:01:44.550 --> 00:01:45.470
-That's the work I can
+00:01:45.830 --> 00:01:47.010
+to first tenants,
 
 50
-00:01:45.490 --> 00:01:46.450
+00:01:47.370 --> 00:01:49.130
+on NVIDIA's open stack.
+
+51
+00:01:49.250 --> 00:01:50.170
+That's the work I can
+
+52
+00:01:50.190 --> 00:01:51.150
 do for a partner.

@@ -7,12 +7,13 @@ over AI-generated data-centre footage, narrated in my HeyGen voice clone.
 
 | Cut | Size | Length | Where |
 |---|---|---|---|
-| Master | 1920 x 1080 | 1:51.6 | `docs/assets/video/nordhaven.mp4`, the docs site and the README |
-| LinkedIn | 1080 x 1080, burned-in captions | 1:32.4 | rendered locally, posted natively |
+| Master | 1920 x 1080 | 1:56.3 | `docs/assets/video/nordhaven.mp4`, the docs site and the README |
+| LinkedIn | 1080 x 1080, burned-in captions | 1:37.1 | rendered locally, posted natively |
 
 Every number on screen comes from [`facts.json`](facts.json), which names the committed
 file each one was copied from. The footage is illustration and is listed on the
-[simulated](../docs/simulated.md) page; the Dynamo layer is tagged "designed, running next".
+[simulated](../docs/simulated.md) page; the Dynamo layer shows the run on the Paris L4 (63 ms to the first token) and marks the
+prefill and decode split as next.
 
 | File | What it holds |
 |---|---|

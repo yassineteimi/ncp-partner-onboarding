@@ -14,8 +14,9 @@ alternatives.
 </video>
 
 The project in two minutes, narrated. The data-centre footage is AI-generated
-illustration; every number on screen comes from a committed run, and the inference
-layer is shown as designed, not run.
+illustration; every number on screen comes from a committed run. For the inference
+layer, the aggregated path ran on the Paris L4 and the prefill and decode split is
+marked as next.
 
 It's Part 2 of my GPU fleet work. [Part 1](https://github.com/yassineteimi/nvidia-gpu-fleet-poc)
 built Day 2 operations by hand on one L4; here NVIDIA's tools take over, and where Part 1

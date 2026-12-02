@@ -19,7 +19,8 @@
         #s04-st .out {
           color: var(--blue);
         }
-        /* Dynamo's serving path, as designed: one request travels top to bottom. */
+        /* Dynamo's serving path: one request travels top to bottom. Aggregated serving ran
+           on the Paris L4 (2 Dec); the prefill and decode split over NIXL is next. */
         #s04-card {
           position: absolute;
           right: 120px;
@@ -104,8 +105,8 @@
               <div class="s04-box" id="s04-router"><div class="n">KV-aware router</div></div>
               <div class="s04-box" id="s04-pre"><div class="n">Prefill</div><div class="d">reads the prompt</div></div>
               <div class="s04-box" id="s04-dec"><div class="n">Decode</div><div class="d">writes tokens</div></div>
-              <div id="s04-kv">KV cache via NIXL →</div>
-              <span class="tag designed" id="s04-tag">Designed · running next</span>
+              <div id="s04-kv">KV cache via NIXL · next</div>
+              <span class="tag ran" id="s04-tag">Ran it · Paris L4, 2 Dec · 63 ms</span>
             </div>
           </div>
         </div>
@@ -114,14 +115,17 @@
         (function () {
           const tl = gsap.timeline({ paused: true });
           HF.rise(tl, "#s04-kicker", 0.6, { y: 16 });
-          HF.rise(tl, "#s04-st", 3.6);
-          HF.rise(tl, "#s04-card", 4.6, { y: 30 });
-          HF.rise(tl, "#s04-req", 5.0, { y: 18 });
-          HF.rise(tl, "#s04-router", 5.6, { y: 18 });
-          HF.rise(tl, ["#s04-pre", "#s04-dec"], 6.4, { y: 18, stagger: 0.25 });
-          HF.rise(tl, "#s04-kv", 7.6, { y: 12 });
-          HF.rise(tl, "#s04-tag", 10.2, { y: 12 });
-          HF.exit(tl, "#s04-stage", 12.0);
+          // Keyed to the narration (assets/voice/s04.words.json, +0.4 s VO offset):
+          // "requests in" 3.3, "On the Paris L4" 6.6, "63 milliseconds" 11.4,
+          // "Splitting prefill and decode" 13.6.
+          HF.rise(tl, "#s04-st", 3.3);
+          HF.rise(tl, "#s04-card", 5.6, { y: 30 });
+          HF.rise(tl, "#s04-req", 6.0, { y: 18 });
+          HF.rise(tl, "#s04-router", 6.6, { y: 18 });
+          HF.rise(tl, ["#s04-pre", "#s04-dec"], 7.4, { y: 18, stagger: 0.25 });
+          HF.rise(tl, "#s04-tag", 11.4, { y: 12 });
+          HF.rise(tl, "#s04-kv", 13.6, { y: 12 });
+          HF.exit(tl, "#s04-stage", 16.7);
           window.__timelines["s04"] = tl;
         })();
       </script>

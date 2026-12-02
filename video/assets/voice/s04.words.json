@@ -1,105 +1,135 @@
 {
- "text": "Inference runs north-south. Requests come in, tokens go out. I designed that layer with NVIDIA Dynamo, and it runs next.",
- "duration": 11.415510204081633,
+ "text": "Inference runs north-south: requests in, tokens out. On the Paris L4, NVIDIA Dynamo returned the first token in 63 milliseconds. Splitting prefill and decode comes next.",
+ "duration": 16.091428571428573,
  "words": [
   {
-   "end": 0.76,
-   "start": 0.22,
+   "end": 0.7,
+   "start": 0.2,
    "word": "Inference"
   },
   {
-   "end": 1.46,
-   "start": 1.12,
+   "end": 1.22,
+   "start": 0.88,
    "word": "runs"
   },
   {
-   "end": 2.86,
-   "start": 1.82,
-   "word": "north-south."
+   "end": 2.04,
+   "start": 1.34,
+   "word": "north-south:"
   },
   {
-   "end": 3.74,
-   "start": 3.24,
-   "word": "Requests"
+   "end": 3.54,
+   "start": 2.92,
+   "word": "requests"
   },
   {
-   "end": 4.1,
-   "start": 3.94,
-   "word": "come"
-  },
-  {
-   "end": 4.34,
-   "start": 4.18,
+   "end": 4.019,
+   "start": 3.82,
    "word": "in,"
   },
   {
-   "end": 5.22,
-   "start": 4.72,
+   "end": 4.8,
+   "start": 4.32,
    "word": "tokens"
   },
   {
-   "end": 5.62,
-   "start": 5.5,
-   "word": "go"
-  },
-  {
-   "end": 5.96,
-   "start": 5.7,
+   "end": 5.34,
+   "start": 5.02,
    "word": "out."
   },
   {
-   "end": 6.9,
-   "start": 6.84,
-   "word": "I"
+   "end": 6.32,
+   "start": 6.22,
+   "word": "On"
   },
   {
-   "end": 7.32,
-   "start": 6.94,
-   "word": "designed"
+   "end": 6.44,
+   "start": 6.38,
+   "word": "the"
   },
   {
-   "end": 7.5,
-   "start": 7.36,
-   "word": "that"
+   "end": 6.88,
+   "start": 6.52,
+   "word": "Paris"
   },
   {
-   "end": 7.94,
-   "start": 7.56,
-   "word": "layer"
+   "end": 7.6,
+   "start": 7.06,
+   "word": "L4,"
   },
   {
-   "end": 8.16,
-   "start": 8,
-   "word": "with"
-  },
-  {
-   "end": 8.64,
-   "start": 8.24,
+   "end": 8.6,
+   "start": 8.119,
    "word": "NVIDIA"
   },
   {
-   "end": 9.16,
-   "start": 8.7,
-   "word": "Dynamo,"
+   "end": 9.1,
+   "start": 8.66,
+   "word": "Dynamo"
   },
   {
-   "end": 9.78,
-   "start": 9.68,
+   "end": 9.6,
+   "start": 9.18,
+   "word": "returned"
+  },
+  {
+   "end": 9.76,
+   "start": 9.64,
+   "word": "the"
+  },
+  {
+   "end": 10.1,
+   "start": 9.84,
+   "word": "first"
+  },
+  {
+   "end": 10.56,
+   "start": 10.2,
+   "word": "token"
+  },
+  {
+   "end": 10.9,
+   "start": 10.72,
+   "word": "in"
+  },
+  {
+   "end": 11.54,
+   "start": 10.98,
+   "word": "63"
+  },
+  {
+   "end": 12.34,
+   "start": 11.6,
+   "word": "milliseconds."
+  },
+  {
+   "end": 13.64,
+   "start": 13.18,
+   "word": "Splitting"
+  },
+  {
+   "end": 14.34,
+   "start": 13.74,
+   "word": "prefill"
+  },
+  {
+   "end": 14.52,
+   "start": 14.4,
    "word": "and"
   },
   {
-   "end": 9.98,
-   "start": 9.84,
-   "word": "it"
+   "end": 15.02,
+   "start": 14.6,
+   "word": "decode"
   },
   {
-   "end": 10.38,
-   "start": 10.06,
-   "word": "runs"
+   "end": 15.32,
+   "start": 15.08,
+   "word": "comes"
   },
   {
-   "end": 11.12,
-   "start": 10.7,
+   "end": 15.74,
+   "start": 15.38,
    "word": "next."
   }
  ]

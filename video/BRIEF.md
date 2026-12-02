@@ -31,8 +31,8 @@ repository across two providers, and ends on what I can do for a partner.
 
 - Context vs proof: zoomed-out shots are context; measured numbers sit only on "ran it"
   cards with their label (injected, simulated where it applies).
-- Dynamo scene is tagged "designed, running next" until it has run; then one real number
-  replaces the tag.
+- Dynamo scene: tagged "designed, running next" until it ran; since 2 Dec it carries one
+  real number (63 ms to the first token on the Paris L4) and marks the NIXL split as next.
 - Stills of every scene are reviewed before the full render.
 
 ## Notes

@@ -88,10 +88,10 @@
   },
   "inference": {
     "dynamo": {
-      "on_screen": "Dynamo: KV-aware router, prefill and decode pools, KV cache over NIXL. Designed, running next",
-      "source": "docs/40-inference-dynamo.md",
-      "evidence": "Work in progress: designed and checked without a GPU; not run yet",
-      "must_label": "designed, running next"
+      "on_screen": "Dynamo ran on the Paris L4, 2 Dec: first token in 63 ms (median, one request at a time). Prefill and decode split over NIXL: next",
+      "source": "docs/artifacts/inference/dynamo-test-20261202T220036Z.txt",
+      "evidence": "concurrency 1, 8 requests: time to first token p50 63 ms, max 138 ms; decode 171.4 tokens/s per request",
+      "must_label": "aggregated serving ran; the disaggregated design is next"
     }
   }
 }
