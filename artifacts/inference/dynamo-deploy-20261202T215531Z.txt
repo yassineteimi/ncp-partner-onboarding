@@ -1,0 +1,5 @@
+# dynamo.sh deploy, 20261202T215531Z, laptop clock, UTC. git 3bbf40e
+NAME                                                 READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                                                       SELECTOR
+dynamo-platform-dynamo-operator-controller-manager   1/1     1            1           28m   manager      nvcr.io/nvidia/ai-dynamo/kubernetes-operator:1.5.1@sha256:4b8229b913d66fff2111c228e02f65d342b3e136bb1ee2f83892e8a140b96d1d   app.kubernetes.io/instance=dynamo-platform,app.kubernetes.io/name=dynamo-operator,control-plane=controller-manager
+applied_at=2026-12-02T21:55:32Z
+dynamographdeployment.nvidia.com/qwen3-agg created

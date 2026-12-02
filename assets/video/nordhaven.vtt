@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.650 --> 00:00:02.050
+A GPU cloud gets
+
+2
+00:00:02.070 --> 00:00:03.570
+its hardware months before
+
+3
+00:00:03.590 --> 00:00:04.750
+its first customer.
+
+4
+00:00:06.090 --> 00:00:08.150
+Nordhaven is a fictional
+
+5
+00:00:08.250 --> 00:00:10.030
+NVIDIA Cloud Partner:
+
+6
+00:00:10.630 --> 00:00:12.130
+inference in Paris,
+
+7
+00:00:12.250 --> 00:00:13.810
+training in Finland.
+
+8
+00:00:15.210 --> 00:00:16.050
+Inside,
+
+9
+00:00:16.270 --> 00:00:19.490
+training and post-training run east-west,
+
+10
+00:00:19.890 --> 00:00:21.230
+GPU to GPU.
+
+11
+00:00:21.590 --> 00:00:22.710
+On the Finland node,
+
+12
+00:00:23.070 --> 00:00:25.770
+I measured 351 gigabytes
+
+13
+00:00:25.790 --> 00:00:27.590
+per second over NVLink.
+
+14
+00:00:28.850 --> 00:00:30.890
+Inference runs north-south:
+
+15
+00:00:31.570 --> 00:00:32.870
+requests in,
+
+16
+00:00:32.970 --> 00:00:34.190
+tokens out.
+
+17
+00:00:34.870 --> 00:00:36.450
+On the Paris L4,
+
+18
+00:00:36.770 --> 00:00:38.830
+NVIDIA Dynamo returned the first
+
+19
+00:00:38.850 --> 00:00:41.190
+token in 63 milliseconds.
+
+20
+00:00:41.830 --> 00:00:43.230
+Splitting prefill and
+
+21
+00:00:43.250 --> 00:00:44.590
+decode comes next.
+
+22
+00:00:46.030 --> 00:00:47.570
+Between handover and
+
+23
+00:00:47.590 --> 00:00:48.650
+the first tenant,
+
+24
+00:00:49.070 --> 00:00:51.010
+every partner asks the
+
+25
+00:00:51.030 --> 00:00:52.530
+same four questions.
+
+26
+00:00:54.490 --> 00:00:56.790
+AICR pins the versions
+
+27
+00:00:56.810 --> 00:00:57.810
+that go together.
+
+28
+00:00:58.330 --> 00:01:01.370
+NVCRE certifies each node before
+
+29
+00:01:01.390 --> 00:01:03.090
+any tenant lands on it.
+
+30
+00:01:05.430 --> 00:01:06.750
+When a GPU fails,
+
+31
+00:01:06.890 --> 00:01:08.790
+NVSentinel had training back
+
+32
+00:01:08.810 --> 00:01:11.350
+in 288.8 seconds,
+
+33
+00:01:11.670 --> 00:01:13.170
+with nobody involved.
+
+34
+00:01:13.530 --> 00:01:14.570
+My own controller from
+
+35
+00:01:14.590 --> 00:01:17.270
+Part 1 took 360.9.
+
+36
+00:01:18.650 --> 00:01:20.490
+KAI and MIG share
+
+37
+00:01:20.510 --> 00:01:22.530
+scarce GPUs between teams.
+
+38
+00:01:23.070 --> 00:01:25.710
+Slurm users and VM customers
+
+39
+00:01:25.770 --> 00:01:27.410
+run on the same platform.
+
+40
+00:01:28.650 --> 00:01:30.210
+Thanos gives one view
+
+41
+00:01:30.230 --> 00:01:31.230
+of both sites,
+
+42
+00:01:31.570 --> 00:01:32.750
+even after one of
+
+43
+00:01:32.770 --> 00:01:33.570
+them is gone.
+
+44
+00:01:36.230 --> 00:01:37.170
+All of it runs
+
+45
+00:01:37.190 --> 00:01:38.970
+on upstream Kubernetes,
+
+46
+00:01:39.330 --> 00:01:40.810
+from one Git repository,
+
+47
+00:01:41.190 --> 00:01:42.870
+across two providers.
+
+48
+00:01:44.070 --> 00:01:45.570
+From hardware handover
+
+49
+00:01:45.830 --> 00:01:47.010
+to first tenants,
+
+50
+00:01:47.370 --> 00:01:49.130
+on NVIDIA's open stack.
+
+51
+00:01:49.250 --> 00:01:50.170
+That's the work I can
+
+52
+00:01:50.190 --> 00:01:51.150
+do for a partner.

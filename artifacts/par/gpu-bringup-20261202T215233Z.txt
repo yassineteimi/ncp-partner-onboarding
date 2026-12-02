@@ -1,0 +1,6 @@
+# gpu-bringup-20261202T215233Z.txt, laptop clock, UTC
+apply_started=2026-12-02T21:52:33Z
+instance_created=2026-12-02T21:53:29Z
+bootstrap_complete=2026-12-02T21:54:03Z
+node_ready=2026-12-02T21:54:17Z
+gpu_allocatable=2026-12-02T21:55:19Z
