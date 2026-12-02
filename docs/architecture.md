@@ -13,7 +13,7 @@ cluster comes from ArgoCD reading `main`; a person runs `terraform` through `mak
 |---|---|---|---|---|
 | Paris (Scaleway fr-par-2) | `eu1-par-cp-01` | PLAY2-MICRO, 4 vCPU, 8 GB, €0.055/h | Persistent | Kubernetes control plane, ArgoCD, Prometheus and Grafana (kube-prometheus-stack), cert-manager |
 | Paris | `eu1-par-cpu-01` | POP2-8C-32G, `/dev/kvm`, €0.29/h | Powered off between uses; its disk survives | Thanos Receive, Query, Store and Compact; Garage, the S3 bucket for Thanos blocks and training checkpoints; KAI Scheduler; Slurm through Slinky; KubeVirt and its VMs; the NVCRE controller and Kubeflow Trainer; NVSentinel's control components |
-| Paris | `eu1-par-gpu-01` | L4-1-24G, €0.79/h | One GPU run | GPU Operator with the driver (595.91.07), device plugin, DCGM and its exporter; NVSentinel's node agents |
+| Paris | `eu1-par-gpu-01` | L4-1-24G, €0.79/h | One GPU run | Driver 595.91.07 from Scaleway's image since December 2026 (installed by the GPU Operator on 21 October); device plugin, DCGM and its exporter; NVSentinel's node agents |
 | Paris | KWOK nodes | none, simulated | Persistent | Fake GPU nodes that only KAI's scheduling tests use ([what is simulated](simulated.md)) |
 | Finland (Verda FIN-02) | `eu1-fin-cp-01` | CPU instance (CPU.16V.64G on 22 October), about $0.19/h | One GPU run | Kubernetes control plane, ArgoCD, Prometheus with remote write to Paris, the NVCRE controller, Kubeflow Trainer, KAI Scheduler |
 | Finland | `eu1-fin-gpu-01` | 2H200.141S.88V: 2× H200 SXM5 141 GB, NVLink, $11.66/h | One GPU run | GPU Operator with its driver component off, device plugin, DCGM and its exporter, MIG manager |
@@ -24,8 +24,10 @@ wait Pending instead of landing on Paris's 4 vCPU control plane.
 
 Pinned versions on both sites: Kubernetes 1.36.5, containerd 2.3.6, Flannel v0.28.9,
 ArgoCD chart 10.9.2, GPU Operator v26.7.2, NFD 0.19.0, kube-prometheus-stack 91.4.1.
-The driver is the one exception, and it's deliberate: Paris runs 595.91.07, installed by
-the GPU Operator as in Part 1, and Finland runs 580.178.04 from Verda's image
+The driver is the one exception: Paris runs 595.91.07 and Finland 580.178.04, each from
+its provider's image. On 21 October the Paris L4 booted without a driver and the GPU
+Operator installed 595.91.07, as in Part 1; by December every L4 image Scaleway offers
+shipped it preinstalled, and Paris switched to the same rule as Finland
 ([ADR 0002](adr/0002-driver-ownership.md)).
 
 ## Network

@@ -33,6 +33,22 @@ packages with `apt-mark hold` so nothing upgrades them during a run.
 I'd revisit A if Verda published a driverless H200 image it supports, or if Nordhaven
 needed one driver branch across the fleet for a certification or a support contract.
 
+## Update, 2 December 2026: Scaleway now ships the driver too
+
+On 2 December every image Scaleway offers for the L4, `kapsule_noble` included, came
+with NVIDIA 595.91.07 preinstalled, and the Paris bootstrap refused it, as it was
+written to ([log](../artifacts/par/l4-image-driver-20261202.txt)). This decision's own
+rule settles it: the owner of the image owns the driver. Paris now works like Finland,
+with the GPU Operator's driver component off, a bootstrap that requires a working driver
+and holds its packages, and the same version as before (595.91.07).
+
+What changes: "the driver comes from Git" is no longer shown on Paris. The Day 2 run of
+21 October used the operator-installed driver; later runs use Scaleway's. What it gave:
+the L4 went from order to a schedulable GPU in 2 min 46 s, against about 12 minutes when
+the operator compiled the driver on boot
+([bring-up](../artifacts/par/gpu-bringup-20261202T215233Z.txt)). Keeping the operator in
+charge would mean removing Scaleway's driver at boot, which I haven't tested.
+
 ## Consequences
 
 - Two driver branches in one fleet. Anything built for a newer driver has to be checked

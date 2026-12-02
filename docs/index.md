@@ -33,7 +33,7 @@ flowchart LR
     direction TB
     pcp["Control plane, PLAY2-MICRO<br/>ArgoCD, Prometheus, Grafana,<br/>cert-manager"]
     pcpu["CPU worker, POP2-8C-32G, KVM<br/>Thanos Receive, Query, Store, Compact<br/>Garage (S3 bucket)<br/>KAI Scheduler, Slurm via Slinky<br/>KubeVirt VMs, NVCRE, NVSentinel"]
-    pl4["L4 node, per GPU run<br/>GPU Operator installs the driver<br/>DCGM exporter, NVSentinel agents"]
+    pl4["L4 node, per GPU run<br/>driver from Scaleway's image<br/>DCGM exporter, NVSentinel agents"]
     pkwok["KWOK nodes<br/>simulated GPUs for KAI tests"]
     pcp --- pcpu
     pcp --- pl4
@@ -62,9 +62,10 @@ flowchart LR
 
 Both sites run upstream Kubernetes 1.36 through kubeadm, built by the same bootstrap
 scripts and synced by ArgoCD from the same repository. The two differences come from
-the providers: Scaleway's L4 boots with no driver, so the GPU Operator installs one, while
-Verda's image already ships driver 580.178.04, so the operator runs with its driver
-component off ([ADR 0002](adr/0002-driver-ownership.md)). The Finland site sends its
+the providers: firewalls and networking, and the driver branch each image ships (595 on
+Paris, 580 on Finland), so the GPU Operator runs with its driver component off on both
+sites
+([ADR 0002](adr/0002-driver-ownership.md)). The Finland site sends its
 metrics to Paris as it runs, so they stay queryable after it's deleted. The
 [architecture page](architecture.md) covers every component, the network and the sync
 order.
@@ -80,7 +81,7 @@ order.
 | **Day 2.** [Can a Slurm group use the same platform?](21-hpc-slinky.md) | Slurm via Slinky | Paris CPU worker | `sbatch` jobs, a prolog that drains a sick node, a Kubernetes cordon that drains Slurm; GPUs designed, not run |
 | **Day 2.** [Can operators see every GPU, even of a deleted site?](30-metrics-across-sites.md) | Thanos | Finland writes, Paris keeps | Finland's series in Paris 4 s after its Prometheus started, still there after the site was deleted |
 | **Day 2.** [Can a VM tenant run next to the containers?](30-vm-tenants.md) | KubeVirt | Paris CPU worker | A VM booted on KVM in 20.2 s under a tenant quota while a GPU job used the L4 |
-| **Day 2.** [Can the partner sell inference, not only GPU hours?](40-inference-dynamo.md) | Dynamo | Paris L4 (prepared) | Work in progress: designed and checked without a GPU, not run yet |
+| **Day 2.** [Can the partner sell inference, not only GPU hours?](40-inference-dynamo.md) | Dynamo | Paris L4 | Qwen3-0.6B served through an OpenAI-compatible API: first token in 63 ms at the median, about 170 tokens/s per request |
 
 The GPU runs took place on 21 October (one L4, about 50 minutes) and 22 October (2× H200,
 about 35 minutes). On the H200, the node went from order to both GPUs schedulable in

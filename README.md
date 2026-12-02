@@ -43,6 +43,7 @@ same GPU model.
 | [Run a Slurm group on the same cluster](https://yassineteimi.github.io/ncp-partner-onboarding/21-hpc-slinky/) | `sbatch` jobs, a prolog that drains a sick node, a Kubernetes cordon that drains Slurm | Slinky |
 | [One metrics view across sites](https://yassineteimi.github.io/ncp-partner-onboarding/30-metrics-across-sites/) | H200 series in Paris about 4 s after Finland's Prometheus started, still queryable after the site was deleted | Thanos |
 | [VM tenants next to containers](https://yassineteimi.github.io/ncp-partner-onboarding/30-vm-tenants/) | A VM booted on KVM in 20.2 s under a tenant quota while a training job used the L4 | KubeVirt |
+| [Serve inference, not only GPU hours](https://yassineteimi.github.io/ncp-partner-onboarding/40-inference-dynamo/) | Qwen3-0.6B behind an OpenAI-compatible API on one L4: first token in 63 ms at the median, about 170 tokens/s per request, worker scheduled by KAI | Dynamo |
 
 The GPU work ran on real hardware: one L4 on 21 October and a 2× H200 SXM5 node on
 22 October. Faults were injected, because a rented GPU doesn't fail on request, and
@@ -62,7 +63,7 @@ flowchart LR
     direction TB
     pcp["Control plane<br/>ArgoCD, Prometheus, Grafana"]
     pcpu["CPU worker<br/>Thanos, Garage, KAI, Slinky,<br/>KubeVirt, NVCRE, NVSentinel"]
-    pl4["L4 node, per GPU run<br/>driver by the GPU Operator"]
+    pl4["L4 node, per GPU run<br/>driver from Scaleway's image"]
     pcp --- pcpu
     pcp --- pl4
   end

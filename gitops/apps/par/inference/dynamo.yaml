@@ -15,6 +15,10 @@ metadata:
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "10"
+    # Two of Dynamo's CRDs are over 1 MB; a client-side diff of their schemas
+    # against what the API server stores reads OutOfSync forever (2 December).
+    # A server-side diff compares with the API server's own dry run instead.
+    argocd.argoproj.io/compare-options: ServerSideDiff=true
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
