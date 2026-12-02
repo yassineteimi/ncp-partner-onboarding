@@ -190,15 +190,15 @@ variable "gpu_node_root_volume_size_gb" {
 
 variable "gpu_node_image" {
   description = <<-EOT
-    Scaleway image label for the GPU node. It must boot without an NVIDIA driver.
+    Scaleway image label for the GPU node.
 
     Plain ubuntu_jammy and ubuntu_noble are not offered on GPU instance types:
     the marketplace only flags GPU OS images and kapsule_noble as compatible with
-    L4-1-24G. GPU OS images ship the driver and container toolkit preinstalled,
-    which would take the driver lifecycle away from the GPU Operator, so the
-    validation below refuses them. kapsule_noble is what Scaleway's managed
-    Kubernetes boots on GPU pools before its own GPU Operator installs the
-    driver, which is the pattern this PoC demonstrates.
+    L4-1-24G. kapsule_noble is what Scaleway's managed Kubernetes boots on GPU
+    pools. Until November 2026 it carried no driver; it now ships NVIDIA's
+    595.91.07 preinstalled, and the GPU Operator runs with its driver component
+    off (ADR 0002). GPU OS images also add the container toolkit and their own
+    defaults, so the validation below still refuses them.
 
     Check what a zone offers with: make gpu-images
   EOT

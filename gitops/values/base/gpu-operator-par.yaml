@@ -1,11 +1,13 @@
-# Site par: the GPU Operator owns the NVIDIA driver (ADR 0002).
+# Site par: the driver comes with Scaleway's image (ADR 0002).
 #
-# The L4 boots kapsule_noble, which carries no driver, and the operator builds
-# and loads this one. It is the driver Part 1 ran, so use case 3 compares
-# NVSentinel with Part 1's controller on the same driver. Upgrade by editing the
-# version and committing; roll back by reverting the commit.
+# Until November 2026 the L4 booted kapsule_noble without a driver and the
+# operator built and loaded this one (the Day 2 run of 21 October used it).
+# Every L4 image Scaleway offers now ships 595.91.07 preinstalled, so, as on
+# Finland, the owner of the image owns the driver and the operator's driver
+# component is off. The version below stays as the driver the site expects:
+# make par-acceptance compares the driver in use against it.
 driver:
-  enabled: true
+  enabled: false
   # Chart v26.7.2 default, the same as v26.7.0's. Pinned here so it stays that
   # way across chart bumps.
   repository: nvcr.io/nvidia

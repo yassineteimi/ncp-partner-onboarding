@@ -56,25 +56,31 @@ log "image inventory, before any change:"
 cat /var/lib/eu1/image-inventory.txt
 
 ########################################
-# Assert the image is driverless, before spending time on anything else
+# The driver Scaleway's image ships (ADR 0002)
 #
-# A GPU OS image ships the driver and the container toolkit preinstalled.
-# Booting one by accident would not fail loudly: the GPU would work, pods would
-# see it, and the driver lifecycle story would be a fiction. Terraform already
-# refuses a gpu_os image label. This is the second gate, on the node itself,
-# checking the result rather than the intent, and it runs first because every
-# minute on this node is billed.
+# Until November 2026 kapsule_noble booted without a driver and the GPU Operator
+# built one. Every image Scaleway offers for L4-1-24G now ships NVIDIA's driver
+# preinstalled (595.91.07, the same version this site pinned), so Paris follows
+# ADR 0002's rule like Finland: the owner of the image owns the driver, and the
+# operator runs with driver.enabled=false. This gate checks the result first,
+# because every minute on this node is billed: the driver loads and nvidia-smi
+# sees the GPU, or the bootstrap fails before any Kubernetes package goes in.
 ########################################
 
-if command -v nvidia-smi >/dev/null 2>&1 \
-  || [ -e /dev/nvidia0 ] \
-  || lsmod | grep -q '^nvidia'; then
-  log "FATAL: this image already carries an NVIDIA driver"
-  log "The GPU Operator must own the driver lifecycle. Boot a driverless image."
+DRIVER_VERSION="$(nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null | head -n1 || true)"
+if [ -z "$DRIVER_VERSION" ]; then
+  log "FATAL: no working NVIDIA driver in this image (nvidia-smi sees no GPU)"
   exit 1
 fi
+log "the image's NVIDIA driver $DRIVER_VERSION sees the GPU"
+nvidia-smi >> /var/lib/eu1/image-inventory.txt 2>&1 || true
+echo "driver_version=$DRIVER_VERSION" >> /var/lib/eu1/image-inventory.txt
 
-log "no NVIDIA driver present, as intended"
+# Nothing may upgrade the provider's driver under a running window.
+NVIDIA_PKGS="$(dpkg-query -W -f='$${Package}\n' 2>/dev/null | grep -E '^(nvidia|libnvidia)' || true)"
+if [ -n "$NVIDIA_PKGS" ]; then
+  echo "$NVIDIA_PKGS" | xargs apt-mark hold >/dev/null
+fi
 
 ########################################
 # Persistent journald
