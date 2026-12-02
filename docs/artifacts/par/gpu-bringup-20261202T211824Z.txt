@@ -1,0 +1,3 @@
+# gpu-bringup-20261202T211824Z.txt, laptop clock, UTC
+apply_started=2026-12-02T21:18:24Z
+instance_created=2026-12-02T21:19:05Z

@@ -1,0 +1,28 @@
+# dynamo.sh test, 20261202T220036Z, laptop clock, UTC. git 3bbf40e
+frontend service: qwen3-agg-frontend
+== models
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "Qwen/Qwen3-0.6B",
+   "object": "model",
+   "created": 1796248840,
+   "owned_by": "nvidia",
+   "context_window": 40960
+  }
+ ]
+}
+== one answer
+<think>
+Okay, the user is asking for a one-sentence definition of what a GPU cloud partner does. Let me start by breaking down the question. They want a concise answer that captures the main role of a GPU cloud partner.
+
+First, I need to identify the key components of a GPU cloud partner. They probably
+== latency
+concurrency 1, 8 requests: time to first token p50 63 ms, max 138 ms; decode 171.4 tokens/s per request
+concurrency 4, 16 requests: time to first token p50 76 ms, max 164 ms; decode 167.2 tokens/s per request
+
+== the GPU, from the worker
+E1202 23:00:50.863223   24390 websocket.go:296] Unknown stream id 1, discarding message
+name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA L4, 595.91.07, 21594 MiB, 23034 MiB, 0 %

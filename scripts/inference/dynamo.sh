@@ -93,7 +93,7 @@ deploy)
   while [ "$(date +%s)" -lt "$deadline" ]; do
     ready="$(kubectl_cp -n "$NS" get pods -l nvidia.com/dynamo-graph-deployment-name=qwen3-agg \
       -o jsonpath='{range .items[*]}{.status.containerStatuses[0].ready}{" "}{end}' 2>/dev/null || true)"
-    total=$(wc -w <<<"$ready"); ok=$(grep -o true <<<"$ready" | wc -l)
+    total=$(wc -w <<<"$ready"); ok=$(grep -o true <<<"$ready" | wc -l || true)
     [ "$total" -ge 2 ] && [ "$ok" -eq "$total" ] && break
     sleep 10
   done
